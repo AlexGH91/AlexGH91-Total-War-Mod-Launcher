@@ -1,6 +1,4 @@
-# AlexGH91 Total War Mod Launcher
-
-<img src="docs/icon.png" width="96" alt="icon" align="right">
+Total War Mod Launcher
 
 ![The mod list](docs/loadorder.jpg)
 
