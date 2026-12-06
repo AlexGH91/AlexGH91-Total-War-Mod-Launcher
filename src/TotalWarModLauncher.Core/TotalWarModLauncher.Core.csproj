@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>7.3</LangVersion>
+    <RootNamespace>TotalWarModLauncher.Core</RootNamespace>
+    <AssemblyName>TotalWarModLauncher.Core</AssemblyName>
+    <Version>1.0.0</Version>
+    <Authors>Alex</Authors>
+    <Product>AlexGH91 Total War Mod Launcher</Product>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.IO.Compression.FileSystem" />
+    <Reference Include="System.Web.Extensions" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Rome II DB table definitions, converted from the RPFM schemas (MIT License). -->
+    <EmbeddedResource Include="Resources\schema_rome2.json" LogicalName="TotalWarModLauncher.Core.Resources.schema_rome2.json" />
+    <!-- The other games, same source, gzipped. -->
+    <EmbeddedResource Include="Resources\schema_attila.json.gz" LogicalName="TotalWarModLauncher.Core.Resources.schema_attila.json.gz" />
+    <EmbeddedResource Include="Resources\schema_warhammer.json.gz" LogicalName="TotalWarModLauncher.Core.Resources.schema_warhammer.json.gz" />
+    <EmbeddedResource Include="Resources\schema_warhammer_2.json.gz" LogicalName="TotalWarModLauncher.Core.Resources.schema_warhammer_2.json.gz" />
+    <EmbeddedResource Include="Resources\schema_warhammer_3.json.gz" LogicalName="TotalWarModLauncher.Core.Resources.schema_warhammer_3.json.gz" />
+    <EmbeddedResource Include="Resources\schema_shogun_2.json.gz" LogicalName="TotalWarModLauncher.Core.Resources.schema_shogun_2.json.gz" />
+    <EmbeddedResource Include="Resources\schema_thrones.json.gz" LogicalName="TotalWarModLauncher.Core.Resources.schema_thrones.json.gz" />
+    <EmbeddedResource Include="Resources\schema_three_kingdoms.json.gz" LogicalName="TotalWarModLauncher.Core.Resources.schema_three_kingdoms.json.gz" />
+    <EmbeddedResource Include="Resources\schema_troy.json.gz" LogicalName="TotalWarModLauncher.Core.Resources.schema_troy.json.gz" />
+    <EmbeddedResource Include="Resources\schema_pharaoh.json.gz" LogicalName="TotalWarModLauncher.Core.Resources.schema_pharaoh.json.gz" />
+    <EmbeddedResource Include="Resources\schema_pharaoh_dynasties.json.gz" LogicalName="TotalWarModLauncher.Core.Resources.schema_pharaoh_dynasties.json.gz" />
+  </ItemGroup>
+
+</Project>
