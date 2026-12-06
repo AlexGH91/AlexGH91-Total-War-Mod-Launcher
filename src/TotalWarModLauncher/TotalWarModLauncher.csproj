@@ -1,0 +1,94 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>7.3</LangVersion>
+    <UseWindowsForms>true</UseWindowsForms>
+    <RootNamespace>TotalWarModLauncher</RootNamespace>
+    <AssemblyName>TotalWarModLauncher</AssemblyName>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <Version>1.0.0</Version>
+    <Authors>Alex</Authors>
+    <Product>AlexGH91 Total War Mod Launcher</Product>
+  </PropertyGroup>
+
+  <!--
+    One exe and nothing else next to it:
+    - the Core code is compiled straight into the exe (the Core project is still there for the tests);
+    - schemas and languages are embedded;
+    - no .exe.config and, in Release, no .pdb.
+  -->
+  <PropertyGroup>
+    <AutoGenerateBindingRedirects>false</AutoGenerateBindingRedirects>
+    <GenerateSupportedRuntime>false</GenerateSupportedRuntime>
+    <DebugType Condition="'$(Configuration)' == 'Release'">none</DebugType>
+    <DebugSymbols Condition="'$(Configuration)' == 'Release'">false</DebugSymbols>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\TotalWarModLauncher.Core\**\*.cs" Exclude="..\TotalWarModLauncher.Core\bin\**;..\TotalWarModLauncher.Core\obj\**" Link="Core\%(RecursiveDir)%(Filename)%(Extension)" />
+    <EmbeddedResource Include="..\TotalWarModLauncher.Core\Resources\schema_*.json*" LogicalName="TotalWarModLauncher.Core.Resources.%(Filename)%(Extension)" Link="Core\Resources\%(Filename)%(Extension)" />
+    <EmbeddedResource Include="Languages\*.json" LogicalName="Languages.%(Filename)%(Extension)" />
+    <None Remove="Languages\*.json" />
+    <None Remove="App.config" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="Microsoft.VisualBasic" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.IO.Compression.FileSystem" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Update="MainForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="MainForm.Designer.cs">
+      <DependentUpon>MainForm.cs</DependentUpon>
+    </Compile>
+    <Compile Update="ConflictsForm.cs" />
+    <Compile Update="ConflictsForm.Designer.cs">
+      <DependentUpon>ConflictsForm.cs</DependentUpon>
+    </Compile>
+    <Compile Update="PackViewerForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="PackViewerForm.Designer.cs">
+      <DependentUpon>PackViewerForm.cs</DependentUpon>
+    </Compile>
+    <Compile Update="SettingsForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="SettingsForm.Designer.cs">
+      <DependentUpon>SettingsForm.cs</DependentUpon>
+    </Compile>
+    <Compile Update="DiagnosticsForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="DiagnosticsForm.Designer.cs">
+      <DependentUpon>DiagnosticsForm.cs</DependentUpon>
+    </Compile>
+    <Compile Update="FileCompareForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="FileCompareForm.Designer.cs">
+      <DependentUpon>FileCompareForm.cs</DependentUpon>
+    </Compile>
+    <Compile Update="HelpForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="HelpForm.Designer.cs">
+      <DependentUpon>HelpForm.cs</DependentUpon>
+    </Compile>
+    <Compile Update="ProfileNameForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="ProfileNameForm.Designer.cs">
+      <DependentUpon>ProfileNameForm.cs</DependentUpon>
+    </Compile>
+  </ItemGroup>
+
+</Project>

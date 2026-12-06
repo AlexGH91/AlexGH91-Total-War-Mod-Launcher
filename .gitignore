@@ -1,0 +1,14 @@
+# Build output
+bin/
+obj/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# Local test project, not part of the repository
+tests/
+
+# Helper scripts, kept local
+tools/
