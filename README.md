@@ -2,8 +2,6 @@
 
 <img src="docs/icon.png" width="96" alt="icon" align="right">
 
-A mod launcher and conflict fixer for Total War games, by Alex. One exe, nothing to install.
-
 ![The mod list](docs/loadorder.jpg)
 
 ## Download
